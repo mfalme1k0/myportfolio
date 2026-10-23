@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 
 
 export const metadata: Metadata = {
-  title: "Fidel Shikokoti | Software Engineer & Creative Technologist",
+  title: "Fidel Shikokoti — Creative Technologist",
   description:
-    "A portfolio of software engineering, practical product development, and creative technology projects based in Nairobi, Kenya.",
+    "Software engineering, backend systems, and experiments in building useful digital products.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
