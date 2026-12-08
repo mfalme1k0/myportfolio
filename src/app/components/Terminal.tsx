@@ -17,9 +17,14 @@ export default function Terminal() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      setDone(LINES.map((l) => l.text));
-      return;
-    }
+  const frame = window.requestAnimationFrame(() => {
+    setDone(LINES.map((l) => l.text));
+  });
+
+  return () => {
+    window.cancelAnimationFrame(frame);
+  };
+}
     let cancelled = false;
     const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
     (async () => {
